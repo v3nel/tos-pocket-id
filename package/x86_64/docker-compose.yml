@@ -1,0 +1,55 @@
+# Pocket ID for TOS 7. Passkeys need HTTPS.
+# Before creating a passkey, set APP_URL to the public HTTPS address
+# (for example https://id.example.com) and restart the application.
+# Before the first start, create /Volume1/DockerAppData/pocket-id/data/encryption_key
+# (mode 600, owner 65532:65532). If the app was installed on another volume,
+# use that volume's DockerAppData/pocket-id/data directory.
+# TOS has no install wizard for these values: edit this file on the NAS.
+# Timezone is not set. Chapter 9: the container reads the NAS host timezone.
+# Guide chapter 9: no comments inside the volumes or ports sequences.
+
+version: "3.8"
+
+services:
+  pocket-id:
+    image: pocketid/pocket-id:v2.19.3-distroless@sha256:523271bff6390c33f149117915f63a375e49c6856695f3da71f9405954b7bb24
+    container_name: pocket-id
+    restart: unless-stopped
+    user: "65532:65532"
+    ports:
+      - "1411:1411"
+    volumes:
+      - /Volume1/DockerAppData/pocket-id/data:/app/data
+      - /Volume1/DockerAppData/pocket-id/cache:/app/cache
+    environment:
+      - APP_URL=http://localhost:1411
+      - ENCRYPTION_KEY_FILE=/app/data/encryption_key
+      - TRUST_PROXY=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1,::1,fc00::/7
+      - ANALYTICS_DISABLED=true
+      - VERSION_CHECK_DISABLED=true
+      - TMPDIR=/app/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+x-app-meta:
+  web:
+    port: 1411
+    protocol: http

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Pocket ID</title>
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="#0F766E"/>
+  <circle cx="206" cy="230" r="62" fill="#ECFDF5"/>
+  <circle cx="206" cy="230" r="26" fill="#0F766E"/>
+  <rect x="256" y="214" width="150" height="32" rx="8" fill="#ECFDF5"/>
+  <rect x="360" y="214" width="22" height="56" rx="6" fill="#ECFDF5"/>
+  <rect x="320" y="214" width="22" height="48" rx="6" fill="#ECFDF5"/>
+</svg>

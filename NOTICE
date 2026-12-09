@@ -1,0 +1,16 @@
+This repository packages Pocket ID for TerraMaster TOS 7. The packaging
+itself — Compose templates, language file, icon, build scripts and README —
+is Copyright (c) 2026 Venel and is distributed under the MIT License in
+the file LICENSE.
+
+Pocket ID, the application this package installs, is Copyright (c) 2024,
+Elias Schneider and is distributed under the BSD-2-Clause license:
+https://github.com/pocket-id/pocket-id/blob/main/LICENSE
+
+This repository does not vendor the Pocket ID binary. Each TOS package
+pulls pocketid/pocket-id:v2.19.3-distroless from Docker Hub by a
+per-architecture SHA-256 digest recorded in image-lock.json.
+
+The icon in package/common/pocket-id.svg is an original mark drawn for
+this TOS listing. It is not the upstream Pocket ID logo. It is covered by
+the MIT License of this repository.

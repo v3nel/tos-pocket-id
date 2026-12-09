@@ -1,0 +1,21 @@
+{
+  "id": "pocket-id",
+  "icon": "/images/icons/pocket-id.svg",
+  "publisher": "Venel",
+  "path": "http://${ip}:1411",
+  "exec": true,
+  "open_path": true,
+  "help": "https://github.com/pocket-id/pocket-id/issues",
+  "version": "2.19.3",
+  "beta": false,
+  "low_version": "7.0",
+  "category": ["Security", "Web_Services"],
+  "depend": ["DockerEngine"],
+  "relation": ["docker", "DockerEngine"],
+  "platform": "@PLATFORM@",
+  "official": "https://pocket-id.org",
+  "application_type": "docker",
+  "compose_project": "pocket-id",
+  "user": "pocket-id",
+  "allow_open_in_mobile": false
+}
