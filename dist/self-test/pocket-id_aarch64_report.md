@@ -1,10 +1,10 @@
 # Package Check Report
 
 - Subject: /agent/repos/tmp-6fd3b2c9033a23c7/dist/pocket-id_aarch64.tar.gz
-- Checked at: 2026-12-09 09:02:19
+- Checked at: 2026-12-12 20:12:03
 - Tool version: 1.0.3
 - Package kind: docker package (with UI)
-- Verdict: **check passed**
+- Verdict: **check passed: 1 warning**
 
 ## [1/2] File Integrity
 
@@ -35,7 +35,8 @@ Group: passed 4 / failed 0 / warnings 0
 - [PASS] `L01` the lang file must contain at least one language section
 - [PASS] `L03` name/auth/descript must be present and non-empty in every section
 - [PASS] `D10` docker-compose.yml must not be empty
-- [PASS] `D16` compose uses './' relative mounts; verify ownership of those files
+- [WARN] `D16` compose uses './' relative mounts; verify ownership of those files
+    - `docker-compose.yml`: compose uses './' relative bind mounts; such files are not inside the standard 4-file package, please verify
 - [PASS] `D17` docker-compose.yml must be valid YAML with non-empty services and an image per service
 - [PASS] `D11` UI docker apps must append top-level x-app-meta
 - [PASS] `D12` x-app-meta must contain web.port
@@ -43,4 +44,4 @@ Group: passed 4 / failed 0 / warnings 0
 - [PASS] `D14` x-app-meta must contain web.protocol
 - [PASS] `D15` web.protocol should be http or https
 
-Group: passed 25 / failed 0 / warnings 0
+Group: passed 24 / failed 0 / warnings 1

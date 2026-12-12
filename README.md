@@ -6,7 +6,7 @@ This tree builds two TerraMaster TOS 7 App Center Docker packages for [Pocket ID
 
 The packaging in this repository (Compose templates, language file, icon, build scripts and this README) is Copyright (c) 2026 Venel, under the MIT License in `LICENSE`. Pocket ID itself remains Copyright (c) 2024, Elias Schneider, BSD-2-Clause. This repository does not vendor the Pocket ID binary. See `NOTICE`.
 
-`publisher` in `config.ini` and `auth` in all 26 language sections are `Venel`. `help` stays the upstream issue tracker, https://github.com/pocket-id/pocket-id/issues. `official` stays https://pocket-id.org. Both point at the upstream project, so they are not rewritten to this packaging repository.
+Package version **2.19.4** (three numeric segments, chapter 4.2.1). The image stays Pocket ID **2.19.3**. `publisher` and every `auth` field are `Venel`. `help` is the privacy policy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md. `official` stays the upstream site, https://pocket-id.org. Support for the upstream project stays https://github.com/pocket-id/pocket-id/issues (in each language description).
 
 No `TZ` value is set. Chapter 9 (rule 7) says the container reads the host timezone and that setting `TZ` is not required. `TZ=Asia/Shanghai` in the guide is only an example. The NAS decides the timezone.
 
@@ -17,14 +17,14 @@ Pinned image, Docker Hub only: `pocketid/pocket-id:v2.19.3-distroless`.
 | `x86_64` (linux/amd64) | `sha256:523271bff6390c33f149117915f63a375e49c6856695f3da71f9405954b7bb24` |
 | `aarch64` (linux/arm64) | `sha256:803560959d70a29c33970db428e9bfcb46fc16e37fcf93d5580552382845f301` |
 
-Passkeys need HTTPS. The container listens on HTTP port 1411. Put an HTTPS reverse proxy in front of the NAS and set `APP_URL` to the public origin (for example `https://id.example.com`) before creating any passkey. The Compose default `APP_URL=http://localhost:1411` is only for a local trial. Before the first start, create `data/encryption_key` (at least 16 random bytes, mode 600, owner `65532:65532`) with `sudo sh scripts/prepare-data.sh /Volume1`. The process runs as `65532:65532`.
+Passkeys need HTTPS. The container listens on HTTP port 1411. Put an HTTPS reverse proxy in front of the NAS and set `APP_URL` to the public origin (for example `https://id.example.com`) before creating any passkey. The Compose default `APP_URL=http://localhost:1411` is only for a local trial. On first start, the `pocket-id-key` service (busybox, pinned, UID 65532) creates `data/encryption_key` if the file is missing, then stays healthy. It does not replace an existing key. TOS never runs `scripts/prepare-data.sh`; that script is optional. Compose does not set `HOME`. The distroless image defines `HOME=/home/nonroot` itself. The process does not write there and does not use `/.ollama`.
 
-Build both archives and run the official self-test: `make`. Official self-test on 9 December 2026 (`TOSAppSelfTestingTool` 1.0.3), both archives and both source directories: **check passed**, no warnings.
+Build both archives and run the official self-test: `make`. Official self-test on 12 December 2026 (`TOSAppSelfTestingTool` 1.0.3), both archives and both source directories: **check passed: 1 warning**. The only warning is D16. Relative `./` bind mounts are not files inside the four-file archive. Chapter 9.6.4 needs those relative mounts so TOS can delete the data directory when the user asks. The warning is kept.
 
 | Archive | SHA-256 |
 |---|---|
-| `dist/pocket-id_x86_64.tar.gz` | `4ba6c0d5c79441eb1180637e24ba50f4eb7095cbb8651178b08fbe6b7bcd5483` |
-| `dist/pocket-id_aarch64.tar.gz` | `3c1bbea0e620a4413df3dd1963ee6f45c79fb11f6ae021fcb709ada92aa3f13e` |
+| `dist/pocket-id_x86_64.tar.gz` | `c973e6633aefff88a25bb5774a3d19b8c1e2ac9d0be837df8c329220a2e59085` |
+| `dist/pocket-id_aarch64.tar.gz` | `4ce372934012e6a28a983f7d5d843cbe4d07a2a8db788da26d81348ae0cc8996` |
 
 The same sums are in `SHA256SUMS`.
 
@@ -62,13 +62,13 @@ Sources :
 | `package/x86_64/` et `package/aarch64/` | Arbres rendus, un par architecture |
 | `image-lock.json` | Version, révision Git et empreintes SHA-256 |
 | `scripts/build.sh` et `Makefile` | Construction et contrôle |
-| `scripts/prepare-data.sh` | Aide, à lancer sur le NAS, pour créer la clé de chiffrement |
+| `scripts/prepare-data.sh` | Outil facultatif. TOS ne l'exécute pas. Sert seulement à précréer la clé ou à réparer le propriétaire |
 | `dist/` | Archives, sommes SHA-256 et rapports de l'outil officiel |
 | `LICENSE` | MIT, copyright (c) 2026 Venel, pour le packaging |
 | `NOTICE` | Pocket ID reste BSD-2-Clause, copyright (c) 2024, Elias Schneider |
 | `SHA256SUMS` | Sommes SHA-256 des deux archives |
 
-L'identifiant d'application est `pocket-id`. Le champ `publisher` et le champ `auth` des 26 langues valent `Venel`. Le champ `help` pointe vers https://github.com/pocket-id/pocket-id/issues (assistance amont). Le champ `official` pointe vers https://pocket-id.org (site amont). Ces deux URL visent le projet amont, pas le dépôt de packaging : elles ne sont pas remplacées par https://github.com/v3nel/tos-pocket-id. Le champ réservé `license` n'est pas utilisé dans `config.ini` (chapitre 8.4.3) : la licence du logiciel est déclarée dans `pocket-id.lang` (BSD-2-Clause) ; la licence du packaging est le fichier `LICENSE` (MIT, Venel).
+L'identifiant d'application est `pocket-id`. La version du paquet est `2.19.4` (un à trois segments numériques, chapitre 4.2.1 ; `2.19.3.1` en a quatre et n'est pas conforme). L'image reste `2.19.3`. Le champ `publisher` et le champ `auth` des 26 langues valent `Venel`. Le champ `help` est le lien direct de la politique de confidentialité : https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md. Le guide ne prévoit pas d'autre champ pour cette URL (`official` reste le site amont https://pocket-id.org). L'assistance amont reste https://github.com/pocket-id/pocket-id/issues dans chaque description. Le champ réservé `license` n'est pas utilisé dans `config.ini` (chapitre 8.4.3).
 
 ## Version épinglée et empreintes
 
@@ -89,12 +89,12 @@ Sommes SHA-256 des archives (chapitre 11.2, recommandées, non lues par la plate
 
 | Archive | SHA-256 |
 |---|---|
-| `dist/pocket-id_x86_64.tar.gz` | `4ba6c0d5c79441eb1180637e24ba50f4eb7095cbb8651178b08fbe6b7bcd5483` |
-| `dist/pocket-id_aarch64.tar.gz` | `3c1bbea0e620a4413df3dd1963ee6f45c79fb11f6ae021fcb709ada92aa3f13e` |
+| `dist/pocket-id_x86_64.tar.gz` | `c973e6633aefff88a25bb5774a3d19b8c1e2ac9d0be837df8c329220a2e59085` |
+| `dist/pocket-id_aarch64.tar.gz` | `4ce372934012e6a28a983f7d5d843cbe4d07a2a8db788da26d81348ae0cc8996` |
 
-Le fichier `SHA256SUMS` à la racine reprend ces deux sommes. Contrôle local, le 9 décembre 2026, avec `TOSAppSelfTestingTool` 1.0.3 sur les deux archives et sur les deux répertoires sources : **check passed**, aucun avertissement. Rapports : `dist/self-test/`.
+Le fichier `SHA256SUMS` à la racine reprend ces deux sommes, avec les noms nus (sans préfixe `dist/`). Contrôle local, le 12 décembre 2026, avec `TOSAppSelfTestingTool` 1.0.3 sur les deux archives et sur les deux répertoires sources : **check passed: 1 warning**. Le seul avertissement est D16 (montages relatifs `./`). Il est conservé : le chapitre 9.6.4 ne supprime les données que pour les chemins que la plateforme résout sous `/Volume*/DockerAppData/pocket-id/`. Rapports : `dist/self-test/`.
 
-Essai du Compose `x86_64` sur cette machine, qui n'est pas un NAS : l'image tirée porte bien le manifeste `sha256:523271bff639…`, le processus tourne avec l'UID 65532, le contrôle de santé interne passe, `GET /` répond 200, et `pocket-id.db` ainsi que `uploads/` sont créés avec le propriétaire 65532. Sans le fichier `encryption_key`, le processus s'arrête. `cap_drop: ALL` n'empêche pas ce démarrage. Compose v2 affiche un avertissement : la clé `version` est obsolète dans la spécification récente. Elle est conservée parce que le chapitre 9 demande un fichier compatible Compose 3.8. L'image `aarch64` n'a pas été exécutée : l'hôte est `x86_64`.
+Essai du Compose de l'archive, le 12 décembre 2026, sur un dossier de données vierge appartenant à 65532:65532, sans `prepare-data.sh`, dans l'ordre TOS `create` puis `start`. `x86_64` natif et `aarch64` sous QEMU (`uname -m` = `aarch64` dans le conteneur) : les deux conteneurs sont `Up (healthy)` avec 0 redémarrage après trois minutes, `GET /` répond 200, la clé fait 32 octets en mode 600. `down` puis `up` conserve la même clé et `pocket-id.db`. Un dossier `data` en root:root 0755 ne peut pas être écrit par l'UID 65532 : `pocket-id-key` sort avec « Permission denied » et `pocket-id` ne démarre pas. Compose v2 affiche un avertissement : la clé `version` est obsolète. Elle est conservée parce que le chapitre 9 demande un fichier compatible Compose 3.8.
 
 ## Construire les archives
 
@@ -120,27 +120,23 @@ sudo ./TOSAppSelfTestingTool_amd64 -i pocket-id_x86_64.tar.gz
 
 Sur un NAS ARM, utiliser le binaire `TOSAppSelfTestingTool_arm64` publié avec la même version de l'outil, et l'archive `pocket-id_aarch64.tar.gz`.
 
-4. Avant le premier démarrage réussi, créer la clé de chiffrement. Pocket ID 2.19.3 refuse de démarrer si `ENCRYPTION_KEY` fait moins de 16 octets, et le guide interdit de graver un secret dans le Compose. La clé est lue depuis le volume de données :
+4. Démarrer l'application. Aucun script n'est à lancer. TOS n'exécute pas `scripts/prepare-data.sh`. Le service `pocket-id-key` (image `busybox:1.37.0`, UID 65532, épinglée par manifeste) crée `encryption_key` dans le volume de données s'il manque, puis reste démarré et sain. Pocket ID attend cet état (`depends_on` avec `condition: service_healthy`). Le chapitre 9 exige un contrôle de santé sur chaque service et n'affiche l'application comme active que lorsque tous les services sont sains : un init qui se termine (`service_completed_successfully`) laisserait l'application inactive. Le guide ne fournit pas de variable d'installation ni de génération de secret. La clé n'est pas dans le Compose. Si le fichier existe déjà, il n'est pas remplacé. Le conserver : sans lui, la base déjà écrite est illisible. `scripts/prepare-data.sh` reste un outil facultatif, à lancer à la main seulement pour précréer une clé ou réparer un répertoire qui n'est pas inscriptible par l'UID 65532.
 
-```bash
-sudo sh scripts/prepare-data.sh /Volume1
-```
-
-Le fichier créé est `/Volume1/DockerAppData/pocket-id/data/encryption_key`, mode `600`, propriétaire `65532:65532`. Le script ne l'affiche pas et ne le remplace pas s'il existe déjà. Le conserver : sans lui, les données chiffrées déjà écrites sont illisibles.
-
-5. Tant que l'adresse publique HTTPS n'est pas définitive, laisser `APP_URL=http://localhost:1411`. Le régler avant de créer le moindre passkey (section suivante), puis démarrer l'application depuis le centre d'applications. L'interface s'ouvre dans un nouvel onglet sur `http://<ip-du-nas>:1411`.
+5. Tant que l'adresse publique HTTPS n'est pas définitive, laisser `APP_URL=http://localhost:1411`. Le régler avant de créer le moindre passkey (section suivante). L'interface s'ouvre dans un nouvel onglet sur `http://<ip-du-nas>:1411`.
 6. Vérifier l'état. Après trois échecs du contrôle de santé, le centre d'applications marque l'application comme non activée (chapitre 9.5). Les journaux sont ceux du pilote Docker `json-file` (10 Mo, 3 fichiers), visibles dans Container Manager.
 
 La plateforme exécute `compose pull`, puis `down`, `create` et `start` (chapitre 9.6.1). Elle ne propose pas de mise à jour pour une application Docker (chapitre 9.6.2) : une nouvelle version se fait en désinstallant puis en réinstallant. Les données sous `/Volume<N>/DockerAppData/pocket-id/` sont conservées si l'utilisateur ne coche pas la suppression des données (chapitre 9.6.4).
 
 ### Données, droits et fichiers créés
 
-Le processus tourne avec l'UID et le GID `65532`. L'image distroless ignore `PUID` et `PGID`. Le chapitre 10.3.1 demande, dans ce cas, de mettre dans le Compose l'UID propre à l'image, afin que le `chown` fait par la plateforme au moment du `pull` rende les volumes inscriptibles. Les montages sont :
+Le processus tourne avec l'UID et le GID `65532`. L'image distroless ignore `PUID` et `PGID`. Le chapitre 10.3.1 demande, dans ce cas, de mettre dans le Compose l'UID propre à l'image, afin que le `chown` fait par la plateforme au moment du `pull` rende les volumes inscriptibles. Le Compose ne définit pas `HOME`. L'image distroless le fixe elle-même à `/home/nonroot`. Le processus n'y écrit pas et n'utilise pas `/.ollama`. La remarque « HOME non défini pour l'uid 1000:1000 » ne correspond pas à ce paquet : l'UID est 65532.
 
-| Chemin sur le NAS | Chemin dans le conteneur | Rôle |
+Les montages du Compose sont relatifs (`./data`, `./cache`). Le chapitre 9.3 les fait résoudre par la plateforme sous `/Volume<N>/DockerAppData/pocket-id/`. Le chapitre 9.6.4 ne supprime, quand l'utilisateur coche la suppression des données, que les chemins de montage qui correspondent à `/Volume*/DockerAppData/<appid>/...`. Un chemin absolu `/Volume1/...` écrit dans le Compose n'est pas la forme que le guide fait résoudre, et des données peuvent rester hors du volume choisi à l'installation. Aucun volume nommé, aucun volume anonyme, aucun fichier hors de ces deux montages.
+
+| Chemin résolu par TOS | Chemin dans le conteneur | Rôle |
 |---|---|---|
-| `/Volume1/DockerAppData/pocket-id/data` | `/app/data` | SQLite, téléversements, clé de chiffrement. Conservé. |
-| `/Volume1/DockerAppData/pocket-id/cache` | `/app/cache` | Fichiers temporaires (`TMPDIR`). Régénérable. |
+| `/Volume<N>/DockerAppData/pocket-id/data` (`./data`) | `/app/data` | SQLite, téléversements, clé de chiffrement. Supprimé seulement si l'utilisateur coche la suppression. |
+| `/Volume<N>/DockerAppData/pocket-id/cache` (`./cache`) | `/app/cache` | Fichiers temporaires (`TMPDIR`). Supprimé dans le même cas. |
 
 Manifeste des fichiers créés par Pocket ID au runtime (chapitre 12.9.6). Les chemins sont relatifs à `/app`, donc au volume `data`, sauf mention contraire. Ils ont été lus dans la configuration de la version 2.19.3 (`defaultSqliteConnString`, `defaultFsUploadPath`, `GeoLiteDBPath`) et n'ont pas été observés sur un NAS.
 
@@ -148,7 +144,7 @@ Manifeste des fichiers créés par Pocket ID au runtime (chapitre 12.9.6). Les c
 |---|---|---|---|
 | `data/pocket-id.db` (et fichiers `-wal` / `-shm`) | Base SQLite | Au premier démarrage | Persistante. Ne pas effacer. |
 | `data/uploads/` | Fichiers déposés par l'application | À l'usage | Persistante. |
-| `data/encryption_key` | Clé créée par l'administrateur, lue via `ENCRYPTION_KEY_FILE` | Avant le premier démarrage | Persistante, mode 600. |
+| `data/encryption_key` | Clé créée par `pocket-id-key` s'il manque, lue via `ENCRYPTION_KEY_FILE` | Au premier démarrage | Persistante, mode 600. Non remplacée si elle existe. |
 | `data/GeoLite2-City.mmdb` | Base GeoIP, seulement si `MAXMIND_LICENSE_KEY` est ajouté plus tard | Au téléchargement | Régénérable. Aucune clé MaxMind n'est fournie. |
 | `/app/cache` (`TMPDIR`) | Temporaires | Pendant l'exécution | Régénérable. Effaçable à l'arrêt. |
 
@@ -198,8 +194,8 @@ Le port 1411 n'est pas dans la liste réservée du chapitre 20, annexe B (22, 80
 | 26 sections de langue, `name` / `auth` / `descript` non vides, UTF-8 sans BOM, fins de ligne LF | Fait |
 | Icône SVG au nom de l'identifiant, `viewBox`, fond transparent, taille sous 50 Ko | Fait |
 | Identifiant `pocket-id` : ne commence pas par `tos` | Fait |
-| Compose analysable, `x-app-meta.web.port` égal au port publié, utilisateur non root sur le service | Fait |
-| Aucun volume nommé non déclaré. Montages liés absolus, sans commentaire dans `volumes` ni `ports` | Fait |
+| Compose analysable, `x-app-meta.web.port` égal au port publié, utilisateur non root sur chaque service | Fait. Deux services : `pocket-id-key` et `pocket-id` |
+| Aucun volume nommé. Montages liés relatifs (`./data`, `./cache`), sans commentaire dans `volumes` ni `ports` | Fait. L'outil 1.0.3 émet D16. Conservé pour le chapitre 9.6.4 |
 
 La plateforme ne lit pas le Compose lors des dix contrôles de l'API (chapitre 16.1). Ces points restent des exigences de revue manuelle. L'outil officiel les a néanmoins contrôlés.
 
@@ -237,17 +233,17 @@ La plateforme ne lit pas le Compose lors des dix contrôles de l'API (chapitre 1
 
 ### Chapitres 15, 17, 18 et 19
 
-- Chapitre 15 : créer l'application sur la plateforme avec l'identifiant `pocket-id`, le type Docker, une architecture, et l'URL du dépôt public. Soumettre ensuite chaque archive depuis une Release. Le numéro de version lu est `2.19.3`, celui de `config.ini`. Les deux architectures sont deux applications, ou deux fiches, parce que `platform` n'accepte qu'une valeur.
+- Chapitre 15 : créer l'application sur la plateforme avec l'identifiant `pocket-id`, le type Docker, une architecture, et l'URL du dépôt public. Soumettre ensuite chaque archive depuis une Release. Le numéro de version lu est `2.19.4`, celui de `config.ini`. L'image reste Pocket ID 2.19.3. Les deux architectures sont deux applications, ou deux fiches, parce que `platform` n'accepte qu'une valeur.
 - Chapitre 17 : pas de mise à jour Docker intégrée. Documenter les notes de version dans `release_note` à chaque envoi. Garder les Release disponibles. En cas de retrait, les ressources restent utiles 60 jours aux installations existantes.
 - Chapitre 18 : le lien de don est facultatif et se configure dans le profil développeur, pas dans le paquet. Aucun lien n'a été ajouté. Le logiciel n'est pas payant.
-- Chapitre 19 : l'identifiant ne pourra plus changer après création. Le port 1411 est documenté. La version est numérique, `2.19.3`, avec `"beta": false`.
+- Chapitre 19 : l'identifiant ne pourra plus changer après création. Le port 1411 est documenté. La version est numérique, `2.19.4` (trois segments), avec `"beta": false`.
 
 ## Ce qui n'a pas pu être vérifié
 
-- Aucun NAS TOS 7 n'était disponible. L'installation `-i`, le `chown` fait par la plateforme, l'ouverture depuis le bureau TOS, l'arrêt depuis le centre d'applications, la désinstallation et la conservation des données n'ont pas été exécutés.
-- L'image AMD64 a été lancée ici, hors TOS, avec le Compose du paquet (voir plus haut). L'image ARM64 n'a pas été exécutée.
-- Le chapitre 10.3.1 indique que le propriétaire exact appliqué par la plateforme aux répertoires précréés n'est pas encore confirmé par TerraMaster. Si le volume n'est pas inscriptible par 65532, la commande de correction est `chown -R 65532:65532` sur `DockerAppData/pocket-id`.
-- Le chapitre 9 décrit un réécriture des chemins de montage vers le volume choisi à l'installation. Le modèle officiel et l'outil 1.0.3 attendent un chemin absolu `/Volume1/DockerAppData/<appid>/...`, qui est celui du paquet. Le cas d'une installation sur Volume2 n'a pas été observé. `scripts/prepare-data.sh` prend le volume en premier argument (`/Volume2` par exemple).
+- Aucun NAS TOS 7 n'était disponible. L'installation `-i`, le `chown` fait par la plateforme, l'ouverture depuis le bureau TOS, l'arrêt depuis le centre d'applications et la désinstallation avec suppression des données n'ont pas été exécutés.
+- Les deux images ont été lancées ici, hors TOS, avec le Compose de l'archive seule (voir plus haut). `aarch64` a tourné sous QEMU, pas sur un CPU ARM.
+- Le chapitre 10.3.1 indique que le propriétaire exact appliqué par la plateforme aux répertoires précréés n'est pas encore confirmé par TerraMaster. Un dossier `data` en root:root 0755 n'est pas inscriptible par 65532 : le service de clé échoue et Pocket ID ne démarre pas. La correction, si la plateforme n'a pas fait le `chown`, est `chown -R 65532:65532` sur `DockerAppData/pocket-id`.
+- Le chapitre 9 décrit une réécriture des chemins de montage vers le volume choisi à l'installation. Le Compose utilise des chemins relatifs pour que cette réécriture, puis la suppression du chapitre 9.6.4, portent sur le bon volume. L'outil 1.0.3 avertit (D16) que ces chemins ne sont pas des fichiers du paquet. Le cas d'une installation sur Volume2 n'a pas été observé sur un NAS.
 - `docker scan` et Trivy n'ont pas été lancés sur l'image.
 - L'unicité de l'identifiant `pocket-id` sur le centre d'applications n'a pas été interrogée : cela demande un compte développeur, qui n'a pas été créé.
 - La qualité des traductions autres que le français et l'anglais n'a pas été relue par un locuteur. Le chapitre 8.5.8 prévoit une vérification au moins de `zh-cn` et `en-us`.

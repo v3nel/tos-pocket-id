@@ -1,32 +1,69 @@
 # Pocket ID for TOS 7. Passkeys need HTTPS.
 # Before creating a passkey, set APP_URL to the public HTTPS address
-# (for example https://id.example.com) and restart the application.
-# Before the first start, create /Volume1/DockerAppData/pocket-id/data/encryption_key
-# (mode 600, owner 65532:65532). If the app was installed on another volume,
-# use that volume's DockerAppData/pocket-id/data directory.
-# TOS has no install wizard for these values: edit this file on the NAS.
+# (for example https://id.example.com) and recreate the container.
+# The pocket-id-key service creates ./data/encryption_key on first start
+# when the file is missing. It does not replace an existing key.
 # Timezone is not set. Chapter 9: the container reads the NAS host timezone.
+# HOME is not set. This image does not read HOME and does not use /.ollama.
 # Guide chapter 9: no comments inside the volumes or ports sequences.
+# Host paths are relative so TOS maps them under DockerAppData and can
+# delete them when the user chooses to remove data (chapter 9.6.4).
 
 version: "3.8"
 
 services:
+  pocket-id-key:
+    image: busybox:1.37.0@sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4
+    container_name: pocket-id-key
+    user: "65532:65532"
+    restart: unless-stopped
+    command:
+      - /bin/sh
+      - -c
+      - 'set -eu; if [ ! -s /app/data/encryption_key ]; then umask 077; dd if=/dev/urandom bs=32 count=1 of=/app/data/encryption_key status=none; fi; while true; do sleep 3600; done'
+    volumes:
+      - ./data:/app/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.10"
+          memory: 32M
+    healthcheck:
+      test: ["CMD", "/bin/test", "-s", "/app/data/encryption_key"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
   pocket-id:
     image: pocketid/pocket-id:v2.19.3-distroless@sha256:523271bff6390c33f149117915f63a375e49c6856695f3da71f9405954b7bb24
     container_name: pocket-id
     restart: unless-stopped
     user: "65532:65532"
+    depends_on:
+      pocket-id-key:
+        condition: service_healthy
     ports:
       - "1411:1411"
     volumes:
-      - /Volume1/DockerAppData/pocket-id/data:/app/data
-      - /Volume1/DockerAppData/pocket-id/cache:/app/cache
+      - ./data:/app/data
+      - ./cache:/app/cache
     environment:
       - APP_URL=http://localhost:1411
       - ENCRYPTION_KEY_FILE=/app/data/encryption_key
       - TRUST_PROXY=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1,::1,fc00::/7
       - ANALYTICS_DISABLED=true
       - VERSION_CHECK_DISABLED=true
+      - ICON_LIBRARY_URL=disabled
       - TMPDIR=/app/cache
     cap_drop:
       - ALL
@@ -47,7 +84,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 15s
 
 x-app-meta:
   web:

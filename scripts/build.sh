@@ -112,7 +112,12 @@ for platform, info in lock["platforms"].items():
     digest = info["manifest_digest"]
     if not digest.startswith("sha256:") or len(digest) != 7 + 64:
         raise SystemExit(f"bad digest for {platform}")
+    init = lock["init_image"]
+    init_digest = init["platforms"][platform]["manifest_digest"]
+    if not init_digest.startswith("sha256:") or len(init_digest) != 7 + 64:
+        raise SystemExit(f"bad init digest for {platform}")
     image_ref = f"{repo}:{tag}@{digest}"
+    init_ref = f"{init['repository']}:{init['tag']}@{init_digest}"
     config = config_tmpl.replace("@PLATFORM@", platform)
     if "@" in config:
         raise SystemExit("unsubstituted token in config.ini")
@@ -137,23 +142,39 @@ for platform, info in lock["platforms"].items():
         raise SystemExit("depend must include DockerEngine")
     if parsed["publisher"] != "Venel":
         raise SystemExit("publisher must be Venel")
+    if parsed["version"] != lock["package_version"]:
+        raise SystemExit("config version does not match package_version")
+    segments = parsed["version"].split(".")
+    if not 1 <= len(segments) <= 3 or not all(part.isdigit() and part != "" for part in segments):
+        raise SystemExit("version must be 1 to 3 numeric segments (chapter 4.2.1)")
+    privacy = "https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
+    if parsed["help"] != privacy:
+        raise SystemExit("help must be the direct privacy policy URL")
+    if parsed.get("official") != "https://pocket-id.org":
+        raise SystemExit("official must stay the upstream site")
     for reserved in ("host_network", "container_runtime", "sandbox", "auto_update", "upstream_url", "license", "min_memory", "min_cpu", "min_disk"):
         if reserved in parsed:
             raise SystemExit(f"reserved config field {reserved}")
 
-    compose = compose_tmpl.replace("@IMAGE_REF@", image_ref)
-    if "@" in compose.split("\n", 6)[-1] and "@IMAGE_REF@" in compose:
-        raise SystemExit("unsubstituted image ref")
-    if "@IMAGE_REF@" in compose:
+    compose = compose_tmpl.replace("@IMAGE_REF@", image_ref).replace("@INIT_IMAGE_REF@", init_ref)
+    if "@IMAGE_REF@" in compose or "@INIT_IMAGE_REF@" in compose:
         raise SystemExit("image ref was not substituted")
     lowered = compose.lower()
     for banned in ("privileged", "network_mode", "docker.sock", "ghcr.io", "quay.io", ":latest", "cap_add"):
         if banned in lowered:
             raise SystemExit(f"{platform} compose contains {banned}")
-    if 'user: "65532:65532"' not in compose:
-        raise SystemExit("compose user is not 65532:65532")
+    if compose.count('user: "65532:65532"') < 2:
+        raise SystemExit("both services must run as 65532:65532")
     if "TZ=" in compose or "Asia/Shanghai" in compose:
         raise SystemExit("compose must not set a default timezone")
+    if "/Volume" in compose or "prepare-data" in compose:
+        raise SystemExit("compose must not hardcode a volume path or an external script")
+    if "./data:/app/data" not in compose or "./cache:/app/cache" not in compose:
+        raise SystemExit("persistent data must use relative bind mounts")
+    if "condition: service_healthy" not in compose:
+        raise SystemExit("pocket-id must wait until the key service is healthy")
+    if "ENCRYPTION_KEY=" in compose:
+        raise SystemExit("compose must not embed an encryption key")
     if image_ref not in compose:
         raise SystemExit("digest missing from compose")
     # Comments must not sit inside the volumes or ports sequences.
@@ -202,8 +223,8 @@ print("static checks passed")
 PY
 
 (
-  cd "${ROOT}"
-  sha256sum dist/pocket-id_x86_64.tar.gz dist/pocket-id_aarch64.tar.gz > SHA256SUMS
+  cd "${ROOT}/dist"
+  sha256sum pocket-id_x86_64.tar.gz pocket-id_aarch64.tar.gz > "${ROOT}/SHA256SUMS"
 )
 echo "wrote ${ROOT}/SHA256SUMS"
 

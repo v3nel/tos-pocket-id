@@ -11,6 +11,7 @@
   "resolved_on": "2026-12-07",
   "registry": "https://registry-1.docker.io/v2/pocketid/pocket-id/manifests/v2.19.3-distroless",
   "notes": "Each TOS package pins the architecture-specific OCI image manifest, not the multi-arch index. The tags latest, v2 and v2.19.3 point at a different image whose config has no USER and starts through /app/docker/entrypoint.sh. v2.19.3-distroless is the distroless image (config.User 65532) required for a non-root runtime.",
+  "package_version": "2.19.4",
   "platforms": {
     "x86_64": {
       "oci_architecture": "amd64",
@@ -19,6 +20,24 @@
     "aarch64": {
       "oci_architecture": "arm64",
       "manifest_digest": "sha256:803560959d70a29c33970db428e9bfcb46fc16e37fcf93d5580552382845f301"
+    }
+  },
+  "init_image": {
+    "repository": "busybox",
+    "tag": "1.37.0",
+    "index_digest": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+    "resolved_on": "2026-12-12",
+    "registry": "https://registry-1.docker.io/v2/library/busybox/manifests/1.37.0",
+    "notes": "One-shot init is not used. Chapter 9 requires every service to be healthy before the app is shown as running, and TOS starts containers with compose start. This image only creates the encryption key, then stays up so its healthcheck can pass. Each package pins the architecture manifest, not the index.",
+    "platforms": {
+      "x86_64": {
+        "oci_architecture": "amd64",
+        "manifest_digest": "sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4"
+      },
+      "aarch64": {
+        "oci_architecture": "arm64",
+        "manifest_digest": "sha256:d82c2ab94640ded77cf76514ce6a84870761105058a4a9e51b05a8a79be97a6c"
+      }
     }
   }
 }
