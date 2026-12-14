@@ -76,8 +76,6 @@ for tag, body in fields.items():
             raise SystemExit(f"{tag} {key} is empty")
     if "BSD-2-Clause" not in body["descript"] and "BSD-2-Clause" not in body.get("important", ""):
         raise SystemExit(f"{tag} does not declare BSD-2-Clause")
-    if "https://github.com/pocket-id/pocket-id/issues" not in body["descript"]:
-        raise SystemExit(f"{tag} descript has no support link")
     if body.get("auth") != "Venel":
         raise SystemExit(f"{tag} auth must be Venel")
 

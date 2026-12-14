@@ -2,11 +2,11 @@
 
 Packaging repository: **tos-pocket-id** — https://github.com/v3nel/tos-pocket-id
 
-This tree builds two TerraMaster TOS 7 App Center Docker packages for [Pocket ID](https://github.com/pocket-id/pocket-id), an OpenID Connect and OAuth 2.0 provider that signs users in with passkeys only. One archive per architecture, from the same sources: `x86_64` (AMD64) and `aarch64` (ARM64).
+This tree builds two TerraMaster TOS 7 App Center Docker packages for [Pocket ID](https://github.com/pocket-id/pocket-id), a self-hosted OpenID Connect and OAuth 2.0 provider that signs users in to your other self-hosted apps with passkeys instead of passwords. It has a web admin panel for users, groups and OIDC clients, optional LDAP sync and an audit log of sign-ins. One archive per architecture, from the same sources: `x86_64` (AMD64) and `aarch64` (ARM64).
 
 The packaging in this repository (Compose templates, language file, icon, build scripts and this README) is Copyright (c) 2026 Venel, under the MIT License in `LICENSE`. Pocket ID itself remains Copyright (c) 2024, Elias Schneider, BSD-2-Clause. This repository does not vendor the Pocket ID binary. See `NOTICE`.
 
-Package version **2.19.4** (three numeric segments, chapter 4.2.1). The image stays Pocket ID **2.19.3**. `publisher` and every `auth` field are `Venel`. `help` is the privacy policy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md. `official` stays the upstream site, https://pocket-id.org. Support for the upstream project stays https://github.com/pocket-id/pocket-id/issues (in each language description).
+Package version **2.19.4** (three numeric segments, chapter 4.2.1). The image stays Pocket ID **2.19.3**. `publisher` and every `auth` field are `Venel`. `help` is the privacy policy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md. `official` stays the upstream site, https://pocket-id.org. Support for the upstream project: https://github.com/pocket-id/pocket-id/issues.
 
 No `TZ` value is set. Chapter 9 (rule 7) says the container reads the host timezone and that setting `TZ` is not required. `TZ=Asia/Shanghai` in the guide is only an example. The NAS decides the timezone.
 
@@ -49,7 +49,7 @@ Chaque archive `.tar.gz` contient exactement les quatre fichiers exigés par le 
 | Fichier | Rôle |
 |---|---|
 | `config.ini` | Métadonnées JSON. `application_type` vaut `docker`, `depend` contient `DockerEngine`, `open_path` vaut `true`, `path` vaut `http://${ip}:1411`. |
-| `pocket-id.lang` | 26 langues (chapitre 8.5.1). Licence BSD-2-Clause, lien d'assistance et exigence HTTPS dans chaque description. |
+| `pocket-id.lang` | 26 langues (chapitre 8.5.1). Licence BSD-2-Clause, fonctions principales et exigence HTTPS dans chaque description. |
 | `pocket-id.svg` | Icône originale, fond transparent, `viewBox="0 0 512 512"`, moins de 50 Ko et moins de 50 balises. |
 | `docker-compose.yml` | Compose 3.8, image épinglée, utilisateur `65532:65532`, port `1411`, volumes de données, `x-app-meta`. |
 

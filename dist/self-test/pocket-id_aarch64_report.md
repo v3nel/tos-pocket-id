@@ -1,7 +1,7 @@
 # Package Check Report
 
-- Subject: /agent/repos/tmp-6fd3b2c9033a23c7/dist/pocket-id_aarch64.tar.gz
-- Checked at: 2026-12-12 20:12:03
+- Subject: /workspace/tos-publish/tos-pocket-id/dist/pocket-id_aarch64.tar.gz
+- Checked at: 2026-12-14 08:48:13
 - Tool version: 1.0.3
 - Package kind: docker package (with UI)
 - Verdict: **check passed: 1 warning**

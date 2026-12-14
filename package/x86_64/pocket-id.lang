@@ -1,181 +1,181 @@
 [zh-cn]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID 是 OpenID Connect 与 OAuth 2.0 单点登录提供程序。用户仅使用通行密钥（passkey）登录。本软件以 BSD-2-Clause 许可证开源。必须通过带 HTTPS 的反向代理访问，因为浏览器只在安全网站上创建通行密钥。支持：https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID 是自托管的 OpenID Connect 与 OAuth 2.0 提供程序。它让您使用通行密钥（passkey）而不是密码登录其他自托管应用。网页管理面板可管理用户、群组和 OIDC 客户端，并提供可选的 LDAP 同步和登录审计日志。必须使用带 HTTPS 的反向代理，因为浏览器只在安全网站上创建通行密钥。开源（BSD-2-Clause）。"
 release_note = "1. 软件包 2.19.4 在首次启动时自动创建加密密钥。</br>2. 应用仍是 Pocket ID 2.19.3（distroless 镜像）。</br>3. 通行密钥仍需要 HTTPS 反向代理。隐私政策：https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "通行密钥需要 HTTPS。创建任何通行密钥之前，请将 APP_URL 设为对外的 HTTPS 地址。若 data/encryption_key 不存在，软件包会在首次启动时创建它（权限 600，属主 65532）。请保留该文件。服务以 UID 65532 在 HTTP 端口 1411 上监听。需要 DockerEngine。Copyright (c) 2024, Elias Schneider。许可证：BSD-2-Clause。"
 
 [zh-hk]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID 是 OpenID Connect 與 OAuth 2.0 單點登入提供者。使用者僅使用通行密鑰（passkey）登入。本軟體以 BSD-2-Clause 授權條款開源。必須透過帶 HTTPS 的反向代理存取，因為瀏覽器只在安全網站上建立通行密鑰。支援：https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID 是自行託管的 OpenID Connect 與 OAuth 2.0 提供者。它讓您使用通行密鑰（passkey）而不是密碼登入其他自行託管的應用程式。網頁管理面板可管理使用者、群組和 OIDC 用戶端，並提供可選的 LDAP 同步和登入稽核記錄。必須使用帶 HTTPS 的反向代理，因為瀏覽器只在安全網站上建立通行密鑰。開源（BSD-2-Clause）。"
 release_note = "1. 套件 2.19.4 會在首次啟動時自動建立加密金鑰。</br>2. 應用程式仍是 Pocket ID 2.19.3（distroless 映像）。</br>3. 通行密鑰仍需要 HTTPS 反向代理。隱私權政策：https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "通行密鑰需要 HTTPS。建立任何通行密鑰之前，請將 APP_URL 設為對外的 HTTPS 位址。若 data/encryption_key 不存在，套件會在首次啟動時建立它（權限 600，擁有者 65532）。請保留該檔案。服務以 UID 65532 在 HTTP 連接埠 1411 上接聽。需要 DockerEngine。Copyright (c) 2024, Elias Schneider。授權：BSD-2-Clause。"
 
 [en-us]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID is an OpenID Connect and OAuth 2.0 single sign-on provider. Users sign in with passkeys only. It is open source under the BSD-2-Clause license. A reverse proxy with HTTPS is required, because browsers create passkeys only on a secure site. Support: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID is a self-hosted OpenID Connect and OAuth 2.0 provider. It lets you sign in to your other self-hosted apps with passkeys instead of passwords. A web admin panel manages users, groups and OIDC clients, with optional LDAP sync and an audit log of sign-ins. Requires an HTTPS reverse proxy, because browsers create passkeys only on secure sites. Open source (BSD-2-Clause)."
 release_note = "1. Package 2.19.4 creates the encryption key on first start.</br>2. The application is still Pocket ID 2.19.3 (distroless image).</br>3. Passkeys still require an HTTPS reverse proxy. Privacy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "HTTPS is required for passkeys. Set APP_URL to the public HTTPS address before creating any passkey. If data/encryption_key is missing, the package creates it on first start (mode 600, owner 65532). Keep that file. Listens on HTTP port 1411 as UID 65532. Requires DockerEngine. Copyright (c) 2024, Elias Schneider. License: BSD-2-Clause."
 
 [ko-kr]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID는 OpenID Connect 및 OAuth 2.0 통합 로그인 공급자입니다. 사용자는 패스키로만 로그인합니다. BSD-2-Clause 라이선스의 오픈 소스입니다. 브라우저는 보안 사이트에서만 패스키를 만들므로 HTTPS 역방향 프록시가 필요합니다. 지원: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID는 자체 호스팅 OpenID Connect 및 OAuth 2.0 공급자입니다. 비밀번호 대신 패스키로 다른 자체 호스팅 앱에 로그인할 수 있습니다. 웹 관리자 패널에서 사용자, 그룹, OIDC 클라이언트를 관리하며, 선택적 LDAP 동기화와 로그인 감사 로그를 제공합니다. 브라우저는 보안 사이트에서만 패스키를 만들므로 HTTPS 역방향 프록시가 필요합니다. 오픈 소스(BSD-2-Clause)."
 release_note = "1. 패키지 2.19.4는 첫 시작 때 암호화 키를 만듭니다.</br>2. 애플리케이션은 여전히 Pocket ID 2.19.3(distroless 이미지)입니다.</br>3. 패스키에는 여전히 HTTPS 역방향 프록시가 필요합니다. 개인정보 처리방침: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "패스키에는 HTTPS가 필요합니다. 패스키를 만들기 전에 APP_URL을 공개 HTTPS 주소로 설정하십시오. data/encryption_key가 없으면 패키지가 첫 시작 때 만듭니다(권한 600, 소유자 65532). 그 파일을 보관하십시오. UID 65532로 HTTP 포트 1411에서 수신합니다. DockerEngine이 필요합니다. Copyright (c) 2024, Elias Schneider. 라이선스: BSD-2-Clause."
 
 [ja-jp]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID は OpenID Connect および OAuth 2.0 のシングルサインオンプロバイダーです。ユーザーはパスキーのみでサインインします。BSD-2-Clause ライセンスのオープンソースです。ブラウザーは安全なサイトでのみパスキーを作成するため、HTTPS のリバースプロキシが必要です。サポート: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID はセルフホスト型の OpenID Connect および OAuth 2.0 プロバイダーです。パスワードの代わりにパスキーで、他のセルフホスト型アプリにサインインできます。Web 管理パネルでユーザー、グループ、OIDC クライアントを管理でき、任意の LDAP 同期とサインインの監査ログも備えています。ブラウザーは安全なサイトでのみパスキーを作成するため、HTTPS のリバースプロキシが必要です。オープンソース（BSD-2-Clause）。"
 release_note = "1. パッケージ 2.19.4 は初回起動時に暗号鍵を作成します。</br>2. アプリケーションは引き続き Pocket ID 2.19.3（distroless イメージ）です。</br>3. パスキーには引き続き HTTPS のリバースプロキシが必要です。プライバシー: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "パスキーには HTTPS が必要です。パスキーを作成する前に APP_URL を公開 HTTPS アドレスに設定してください。data/encryption_key が無い場合、パッケージが初回起動時に作成します（モード 600、所有者 65532）。そのファイルは保管してください。UID 65532 で HTTP ポート 1411 を待ち受けます。DockerEngine が必要です。Copyright (c) 2024, Elias Schneider。ライセンス: BSD-2-Clause。"
 
 [de-de]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID ist ein OpenID-Connect- und OAuth-2.0-Anbieter für einmaliges Anmelden. Benutzer melden sich nur mit Passkeys an. Die Software ist unter der Lizenz BSD-2-Clause quelloffen. Ein Reverse-Proxy mit HTTPS ist erforderlich, weil Browser Passkeys nur auf einer sicheren Website anlegen. Unterstützung: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID ist ein selbst gehosteter OpenID-Connect- und OAuth-2.0-Anbieter. Damit melden Sie sich mit Passkeys statt Passwörtern bei Ihren anderen selbst gehosteten Apps an. Ein Web-Adminbereich verwaltet Benutzer, Gruppen und OIDC-Clients, mit optionaler LDAP-Synchronisierung und einem Audit-Protokoll der Anmeldungen. Ein Reverse-Proxy mit HTTPS ist erforderlich, weil Browser Passkeys nur auf sicheren Websites anlegen. Open Source (BSD-2-Clause)."
 release_note = "1. Paket 2.19.4 erzeugt den Schlüssel beim ersten Start.</br>2. Die Anwendung bleibt Pocket ID 2.19.3 (Distroless-Image).</br>3. Passkeys brauchen weiter einen Reverse-Proxy mit HTTPS. Datenschutz: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkeys erfordern HTTPS. Setzen Sie APP_URL vor dem ersten Passkey auf die öffentliche HTTPS-Adresse. Fehlt data/encryption_key, erzeugt das Paket die Datei beim ersten Start (Modus 600, Eigentümer 65532). Bewahren Sie sie auf. Lauscht als UID 65532 auf HTTP-Port 1411. DockerEngine ist erforderlich. Copyright (c) 2024, Elias Schneider. Lizenz: BSD-2-Clause."
 
 [fr-fr]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID est un fournisseur d'authentification unique OpenID Connect et OAuth 2.0. Les utilisateurs se connectent uniquement avec des passkeys. Le logiciel est open source sous la licence BSD-2-Clause. Un reverse proxy avec HTTPS est obligatoire, car les navigateurs ne créent des passkeys que sur un site sécurisé. Assistance : https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID est un fournisseur OpenID Connect et OAuth 2.0 auto-hébergé. Il vous permet de vous connecter à vos autres applications auto-hébergées avec des passkeys plutôt que des mots de passe. Un panneau d'administration web gère les utilisateurs, les groupes et les clients OIDC, avec une synchronisation LDAP facultative et un journal d'audit des connexions. Un reverse proxy HTTPS est requis, car les navigateurs ne créent des passkeys que sur des sites sécurisés. Open source (BSD-2-Clause)."
 release_note = "1. Le paquet 2.19.4 crée la clé de chiffrement au premier démarrage.</br>2. L'application reste Pocket ID 2.19.3 (image distroless).</br>3. Les passkeys exigent toujours un reverse proxy HTTPS. Confidentialité : https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Les passkeys exigent HTTPS. Avant d'en créer, réglez APP_URL sur l'adresse HTTPS publique. Si data/encryption_key manque, le paquet le crée au premier démarrage (mode 600, propriétaire 65532). Conservez ce fichier. Écoute sur le port HTTP 1411 avec l'UID 65532. DockerEngine est requis. Copyright (c) 2024, Elias Schneider. Licence : BSD-2-Clause."
 
 [it-it]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID è un provider di single sign-on OpenID Connect e OAuth 2.0. Gli utenti accedono solo con le passkey. Il software è open source con licenza BSD-2-Clause. È necessario un reverse proxy con HTTPS, perché i browser creano le passkey solo su un sito sicuro. Supporto: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID è un provider OpenID Connect e OAuth 2.0 self-hosted. Consente di accedere alle altre app self-hosted con le passkey invece delle password. Un pannello di amministrazione web gestisce utenti, gruppi e client OIDC, con sincronizzazione LDAP facoltativa e un registro di audit degli accessi. È necessario un reverse proxy HTTPS, perché i browser creano le passkey solo sui siti sicuri. Open source (BSD-2-Clause)."
 release_note = "1. Il pacchetto 2.19.4 crea la chiave di cifratura al primo avvio.</br>2. L'applicazione resta Pocket ID 2.19.3 (immagine distroless).</br>3. Le passkey richiedono ancora un reverse proxy HTTPS. Privacy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Le passkey richiedono HTTPS. Prima di crearne una, impostare APP_URL sull'indirizzo HTTPS pubblico. Se data/encryption_key manca, il pacchetto lo crea al primo avvio (modo 600, proprietario 65532). Conservare il file. Ascolta sulla porta HTTP 1411 come UID 65532. Richiede DockerEngine. Copyright (c) 2024, Elias Schneider. Licenza: BSD-2-Clause."
 
 [es-es]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID es un proveedor de inicio de sesión único OpenID Connect y OAuth 2.0. Los usuarios inician sesión solo con passkeys. El software es de código abierto bajo la licencia BSD-2-Clause. Se requiere un proxy inverso con HTTPS, porque los navegadores solo crean passkeys en un sitio seguro. Soporte: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID es un proveedor OpenID Connect y OAuth 2.0 autoalojado. Permite iniciar sesión en sus otras aplicaciones autoalojadas con passkeys en lugar de contraseñas. Un panel de administración web gestiona usuarios, grupos y clientes OIDC, con sincronización LDAP opcional y un registro de auditoría de los inicios de sesión. Se requiere un proxy inverso HTTPS, porque los navegadores solo crean passkeys en sitios seguros. Código abierto (BSD-2-Clause)."
 release_note = "1. El paquete 2.19.4 crea la clave de cifrado en el primer inicio.</br>2. La aplicación sigue siendo Pocket ID 2.19.3 (imagen distroless).</br>3. Las passkeys siguen exigiendo un proxy inverso HTTPS. Privacidad: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Las passkeys requieren HTTPS. Antes de crear una, establezca APP_URL en la dirección HTTPS pública. Si falta data/encryption_key, el paquete lo crea en el primer inicio (modo 600, propietario 65532). Conserve ese archivo. Escucha en el puerto HTTP 1411 como UID 65532. Requiere DockerEngine. Copyright (c) 2024, Elias Schneider. Licencia: BSD-2-Clause."
 
 [hu-hu]
 name = "Pocket ID"
 auth = "Venel"
-descript = "A Pocket ID egy OpenID Connect és OAuth 2.0 egyszeri bejelentkezési szolgáltató. A felhasználók csak passkey-jel lépnek be. A szoftver nyílt forráskódú, BSD-2-Clause licenc alatt. HTTPS-es reverse proxy szükséges, mert a böngészők csak biztonságos oldalon hoznak létre passkey-t. Támogatás: https://github.com/pocket-id/pocket-id/issues"
+descript = "A Pocket ID egy saját üzemeltetésű OpenID Connect és OAuth 2.0 szolgáltató. Jelszavak helyett passkey-ekkel jelentkezhet be a többi saját üzemeltetésű alkalmazásába. Egy webes adminisztrációs felület kezeli a felhasználókat, a csoportokat és az OIDC-klienseket, opcionális LDAP-szinkronizálással és a bejelentkezések auditnaplójával. HTTPS-t használó fordított proxy szükséges, mert a böngészők csak biztonságos webhelyeken hoznak létre passkey-t. Nyílt forráskódú (BSD-2-Clause)."
 release_note = "1. A 2.19.4 csomag az első indításkor létrehozza a titkosító kulcsot.</br>2. Az alkalmazás továbbra is a Pocket ID 2.19.3 (distroless).</br>3. A passkey továbbra is HTTPS reverse proxyt igényel. Adatvédelem: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "A passkey HTTPS-t igényel. Létrehozása előtt állítsa az APP_URL értékét a nyilvános HTTPS címre. Ha a data/encryption_key hiányzik, a csomag az első indításkor létrehozza (mód 600, tulajdonos 65532). Őrizze meg a fájlt. A szolgáltatás a 1411-es HTTP porton figyel, UID 65532 mellett. DockerEngine szükséges. Copyright (c) 2024, Elias Schneider. Licenc: BSD-2-Clause."
 
 [pl-pl]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID to dostawca jednokrotnego logowania OpenID Connect i OAuth 2.0. Użytkownicy logują się tylko kluczami dostępu (passkey). Oprogramowanie jest open source na licencji BSD-2-Clause. Wymagany jest odwrotny serwer proxy z HTTPS, ponieważ przeglądarki tworzą passkey tylko na bezpiecznej stronie. Wsparcie: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID to samodzielnie hostowany dostawca OpenID Connect i OAuth 2.0. Pozwala logować się do innych samodzielnie hostowanych aplikacji za pomocą passkeys zamiast haseł. Webowy panel administracyjny zarządza użytkownikami, grupami i klientami OIDC, z opcjonalną synchronizacją LDAP i dziennikiem audytu logowań. Wymagany jest reverse proxy z HTTPS, ponieważ przeglądarki tworzą passkeys tylko na bezpiecznych stronach. Open source (BSD-2-Clause)."
 release_note = "1. Pakiet 2.19.4 tworzy klucz szyfrowania przy pierwszym starcie.</br>2. Aplikacja pozostaje Pocket ID 2.19.3 (obraz distroless).</br>3. Passkey nadal wymaga odwrotnego proxy HTTPS. Prywatność: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey wymaga HTTPS. Przed utworzeniem ustaw APP_URL na publiczny adres HTTPS. Jeśli brakuje data/encryption_key, pakiet tworzy go przy pierwszym starcie (tryb 600, właściciel 65532). Zachowaj ten plik. Nasłuchuje na porcie HTTP 1411 jako UID 65532. Wymaga DockerEngine. Copyright (c) 2024, Elias Schneider. Licencja: BSD-2-Clause."
 
 [tr-tr]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID, OpenID Connect ve OAuth 2.0 tek oturum açma sağlayıcısıdır. Kullanıcılar yalnızca passkey ile oturum açar. Yazılım BSD-2-Clause lisansı altında açık kaynaktır. Tarayıcılar passkey oluşturmayı yalnızca güvenli bir sitede yaptığı için HTTPS ters vekil sunucu gerekir. Destek: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID, kendi sunucunuzda barındırılan bir OpenID Connect ve OAuth 2.0 sağlayıcısıdır. Diğer kendi sunucunuzda barındırılan uygulamalarınızda parola yerine passkey ile oturum açmanızı sağlar. Web yönetim paneli kullanıcıları, grupları ve OIDC istemcilerini yönetir; isteğe bağlı LDAP eşitlemesi ve oturum açma denetim günlüğü sunar. Tarayıcılar passkey'leri yalnızca güvenli sitelerde oluşturduğu için HTTPS'li bir ters proxy gerekir. Açık kaynak (BSD-2-Clause)."
 release_note = "1. 2.19.4 paketi ilk başlangıçta şifreleme anahtarını oluşturur.</br>2. Uygulama Pocket ID 2.19.3 (distroless imaj) olarak kalır.</br>3. Passkey hâlâ HTTPS ters vekil sunucu ister. Gizlilik: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey için HTTPS gerekir. Passkey oluşturmadan önce APP_URL değerini genel HTTPS adresine ayarlayın. data/encryption_key yoksa paket ilk başlangıçta oluşturur (kip 600, sahip 65532). Dosyayı saklayın. UID 65532 ile HTTP 1411 portunu dinler. DockerEngine gerekir. Copyright (c) 2024, Elias Schneider. Lisans: BSD-2-Clause."
 
 [ru-ru]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID — поставщик единого входа OpenID Connect и OAuth 2.0. Пользователи входят только с помощью ключей доступа (passkey). Программа с открытым исходным кодом по лицензии BSD-2-Clause. Нужен обратный прокси с HTTPS, потому что браузеры создают passkey только на защищённом сайте. Поддержка: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID — это самостоятельно размещаемый поставщик OpenID Connect и OAuth 2.0. Он позволяет входить в другие ваши самостоятельно размещаемые приложения с помощью passkey вместо паролей. Веб-панель администратора управляет пользователями, группами и клиентами OIDC, есть необязательная синхронизация с LDAP и журнал аудита входов. Требуется обратный прокси с HTTPS, потому что браузеры создают passkey только на защищённых сайтах. Открытый исходный код (BSD-2-Clause)."
 release_note = "1. Пакет 2.19.4 создаёт ключ шифрования при первом запуске.</br>2. Приложение остаётся Pocket ID 2.19.3 (образ distroless).</br>3. Для passkey по-прежнему нужен обратный прокси с HTTPS. Конфиденциальность: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Для passkey нужен HTTPS. Перед созданием passkey задайте APP_URL публичным HTTPS-адресом. Если data/encryption_key нет, пакет создаёт его при первом запуске (режим 600, владелец 65532). Храните этот файл. Слушает HTTP-порт 1411 от UID 65532. Требуется DockerEngine. Copyright (c) 2024, Elias Schneider. Лицензия: BSD-2-Clause."
 
 [pt-pt]
 name = "Pocket ID"
 auth = "Venel"
-descript = "O Pocket ID é um fornecedor de início de sessão único OpenID Connect e OAuth 2.0. Os utilizadores iniciam sessão apenas com passkeys. O software é de código aberto sob a licença BSD-2-Clause. É necessário um proxy reverso com HTTPS, porque os navegadores só criam passkeys num site seguro. Suporte: https://github.com/pocket-id/pocket-id/issues"
+descript = "O Pocket ID é um fornecedor OpenID Connect e OAuth 2.0 auto-alojado. Permite iniciar sessão nas suas outras aplicações auto-alojadas com passkeys em vez de palavras-passe. Um painel de administração web gere utilizadores, grupos e clientes OIDC, com sincronização LDAP opcional e um registo de auditoria dos inícios de sessão. É necessário um proxy inverso com HTTPS, porque os navegadores só criam passkeys em sites seguros. Código aberto (BSD-2-Clause)."
 release_note = "1. O pacote 2.19.4 cria a chave de cifra no primeiro arranque.</br>2. A aplicação continua a ser o Pocket ID 2.19.3 (imagem distroless).</br>3. As passkeys continuam a exigir um proxy reverso HTTPS. Privacidade: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "As passkeys exigem HTTPS. Antes de criar uma, defina APP_URL para o endereço HTTPS público. Se data/encryption_key faltar, o pacote cria-o no primeiro arranque (modo 600, proprietário 65532). Guarde esse ficheiro. Escuta na porta HTTP 1411 como UID 65532. Requer DockerEngine. Copyright (c) 2024, Elias Schneider. Licença: BSD-2-Clause."
 
 [cs-cz]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID je poskytovatel jednotného přihlášení OpenID Connect a OAuth 2.0. Uživatelé se přihlašují pouze přístupovými klíči (passkey). Software je open source pod licencí BSD-2-Clause. Je nutný reverzní proxy s HTTPS, protože prohlížeče vytvářejí passkey jen na zabezpečeném webu. Podpora: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID je vlastními silami provozovaný poskytovatel OpenID Connect a OAuth 2.0. Umožňuje se do dalších vašich vlastních aplikací přihlašovat pomocí passkeys místo hesel. Webový administrační panel spravuje uživatele, skupiny a klienty OIDC, s volitelnou synchronizací LDAP a auditním protokolem přihlášení. Je nutné používat reverzní proxy s HTTPS, protože prohlížeče vytvářejí passkeys jen na zabezpečených webech. Open source (BSD-2-Clause)."
 release_note = "1. Balíček 2.19.4 vytvoří šifrovací klíč při prvním spuštění.</br>2. Aplikace zůstává Pocket ID 2.19.3 (obraz distroless).</br>3. Passkey stále vyžaduje reverzní proxy s HTTPS. Soukromí: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey vyžaduje HTTPS. Před vytvořením nastavte APP_URL na veřejnou HTTPS adresu. Pokud data/encryption_key chybí, balíček jej vytvoří při prvním spuštění (režim 600, vlastník 65532). Soubor uchovejte. Naslouchá na HTTP portu 1411 jako UID 65532. Vyžaduje DockerEngine. Copyright (c) 2024, Elias Schneider. Licence: BSD-2-Clause."
 
 [da-dk]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID er en OpenID Connect- og OAuth 2.0-udbyder af enkeltlogon. Brugere logger kun ind med passkeys. Softwaren er open source under BSD-2-Clause-licensen. En reverse proxy med HTTPS er påkrævet, fordi browsere kun opretter passkeys på et sikkert websted. Support: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID er en selvhostet OpenID Connect- og OAuth 2.0-udbyder. Den lader dig logge ind på dine andre selvhostede apps med passkeys i stedet for adgangskoder. Et webbaseret adminpanel administrerer brugere, grupper og OIDC-klienter, med valgfri LDAP-synkronisering og en auditlog over logins. En reverse proxy med HTTPS er påkrævet, fordi browsere kun opretter passkeys på sikre websteder. Open source (BSD-2-Clause)."
 release_note = "1. Pakke 2.19.4 opretter krypteringsnøglen ved første start.</br>2. Programmet er stadig Pocket ID 2.19.3 (distroless-image).</br>3. Passkeys kræver stadig en HTTPS-reverse-proxy. Privatliv: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkeys kræver HTTPS. Før du opretter en, skal APP_URL sættes til den offentlige HTTPS-adresse. Hvis data/encryption_key mangler, opretter pakken den ved første start (tilstand 600, ejer 65532). Behold filen. Lytter på HTTP-port 1411 som UID 65532. Kræver DockerEngine. Copyright (c) 2024, Elias Schneider. Licens: BSD-2-Clause."
 
 [nl-nl]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID is een OpenID Connect- en OAuth 2.0-provider voor eenmalig aanmelden. Gebruikers melden zich alleen aan met passkeys. De software is open source onder de BSD-2-Clause-licentie. Een reverse proxy met HTTPS is vereist, omdat browsers passkeys alleen op een beveiligde site aanmaken. Ondersteuning: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID is een zelf gehoste OpenID Connect- en OAuth 2.0-provider. Hiermee meldt u zich bij uw andere zelf gehoste apps aan met passkeys in plaats van wachtwoorden. Een webbeheerpaneel beheert gebruikers, groepen en OIDC-clients, met optionele LDAP-synchronisatie en een auditlog van aanmeldingen. Een reverse proxy met HTTPS is vereist, omdat browsers passkeys alleen op beveiligde sites aanmaken. Open source (BSD-2-Clause)."
 release_note = "1. Pakket 2.19.4 maakt de sleutel bij de eerste start.</br>2. De toepassing blijft Pocket ID 2.19.3 (distroless-image).</br>3. Passkeys vereisen nog steeds een HTTPS-reverse-proxy. Privacy: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkeys vereisen HTTPS. Stel APP_URL in op het openbare HTTPS-adres voordat u een passkey maakt. Ontbreekt data/encryption_key, dan maakt het pakket het bestand bij de eerste start (modus 600, eigenaar 65532). Bewaar het. Luistert op HTTP-poort 1411 als UID 65532. Vereist DockerEngine. Copyright (c) 2024, Elias Schneider. Licentie: BSD-2-Clause."
 
 [nb-no]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID er en OpenID Connect- og OAuth 2.0-leverandør for engangspålogging. Brukere logger bare inn med passkeys. Programvaren er åpen kildekode under BSD-2-Clause-lisensen. En reverse proxy med HTTPS er påkrevd, fordi nettlesere bare oppretter passkeys på et sikkert nettsted. Støtte: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID er en selvhostet OpenID Connect- og OAuth 2.0-leverandør. Den lar deg logge inn på de andre selvhostede appene dine med passkeys i stedet for passord. Et nettbasert administrasjonspanel styrer brukere, grupper og OIDC-klienter, med valgfri LDAP-synkronisering og en revisjonslogg over pålogginger. En reverse proxy med HTTPS kreves, fordi nettlesere bare oppretter passkeys på sikre nettsteder. Åpen kildekode (BSD-2-Clause)."
 release_note = "1. Pakke 2.19.4 oppretter krypteringsnøkkelen ved første start.</br>2. Programmet er fortsatt Pocket ID 2.19.3 (distroless-image).</br>3. Passkeys krever fortsatt en HTTPS-reverse-proxy. Personvern: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkeys krever HTTPS. Sett APP_URL til den offentlige HTTPS-adressen før du oppretter en passkey. Mangler data/encryption_key, oppretter pakken filen ved første start (modus 600, eier 65532). Ta vare på filen. Lytter på HTTP-port 1411 som UID 65532. Krever DockerEngine. Copyright (c) 2024, Elias Schneider. Lisens: BSD-2-Clause."
 
 [sv-se]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID är en OpenID Connect- och OAuth 2.0-leverantör för enkel inloggning. Användare loggar bara in med passkeys. Programvaran är öppen källkod under licensen BSD-2-Clause. En reverse proxy med HTTPS krävs, eftersom webbläsare bara skapar passkeys på en säker webbplats. Support: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID är en egenhostad OpenID Connect- och OAuth 2.0-leverantör. Den låter dig logga in i dina andra egenhostade appar med passkeys i stället för lösenord. En webbaserad adminpanel hanterar användare, grupper och OIDC-klienter, med valfri LDAP-synkronisering och en granskningslogg över inloggningar. En reverse proxy med HTTPS krävs, eftersom webbläsare bara skapar passkeys på säkra webbplatser. Öppen källkod (BSD-2-Clause)."
 release_note = "1. Paket 2.19.4 skapar krypteringsnyckeln vid första starten.</br>2. Programmet är fortfarande Pocket ID 2.19.3 (distroless).</br>3. Passkeys kräver fortfarande en HTTPS-reverse-proxy. Integritet: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkeys kräver HTTPS. Sätt APP_URL till den offentliga HTTPS-adressen innan en passkey skapas. Om data/encryption_key saknas skapar paketet filen vid första starten (läge 600, ägare 65532). Behåll filen. Lyssnar på HTTP-port 1411 som UID 65532. Kräver DockerEngine. Copyright (c) 2024, Elias Schneider. Licens: BSD-2-Clause."
 
 [el-gr]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Το Pocket ID είναι πάροχος καθολικής σύνδεσης OpenID Connect και OAuth 2.0. Οι χρήστες συνδέονται μόνο με passkeys. Το λογισμικό είναι ανοικτού κώδικα με άδεια BSD-2-Clause. Απαιτείται αντίστροφος διακομιστής μεσολάβησης με HTTPS, επειδή τα προγράμματα περιήγησης δημιουργούν passkeys μόνο σε ασφαλή ιστότοπο. Υποστήριξη: https://github.com/pocket-id/pocket-id/issues"
+descript = "Το Pocket ID είναι πάροχος OpenID Connect και OAuth 2.0 αυτοφιλοξενούμενος. Σας επιτρέπει να συνδέεστε στις άλλες αυτοφιλοξενούμενες εφαρμογές σας με passkeys αντί για κωδικούς πρόσβασης. Ένας πίνακας διαχείρισης στον ιστό διαχειρίζεται χρήστες, ομάδες και πελάτες OIDC, με προαιρετικό συγχρονισμό LDAP και αρχείο καταγραφής ελέγχου των συνδέσεων. Απαιτείται αντίστροφος διακομιστής μεσολάβησης με HTTPS, επειδή τα προγράμματα περιήγησης δημιουργούν passkeys μόνο σε ασφαλείς ιστότοπους. Ανοιχτού κώδικα (BSD-2-Clause)."
 release_note = "1. Το πακέτο 2.19.4 δημιουργεί το κλειδί στην πρώτη εκκίνηση.</br>2. Η εφαρμογή παραμένει Pocket ID 2.19.3 (εικόνα distroless).</br>3. Τα passkeys απαιτούν ακόμη αντίστροφο διακομιστή μεσολάβησης HTTPS. Απόρρητο: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Τα passkeys απαιτούν HTTPS. Πριν δημιουργήσετε κάποιο, ορίστε το APP_URL στη δημόσια διεύθυνση HTTPS. Αν λείπει το data/encryption_key, το πακέτο το δημιουργεί στην πρώτη εκκίνηση (κατάσταση 600, κάτοχος 65532). Κρατήστε το αρχείο. Ακούει στη θύρα HTTP 1411 ως UID 65532. Απαιτεί DockerEngine. Copyright (c) 2024, Elias Schneider. Άδεια: BSD-2-Clause."
 
 [ro-ro]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID este un furnizor de autentificare unică OpenID Connect și OAuth 2.0. Utilizatorii se conectează doar cu passkey-uri. Software-ul este open source sub licența BSD-2-Clause. Este necesar un reverse proxy cu HTTPS, deoarece browserele creează passkey-uri doar pe un site securizat. Asistență: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID este un furnizor OpenID Connect și OAuth 2.0 găzduit de dumneavoastră. Vă permite să vă conectați la celelalte aplicații găzduite de dumneavoastră cu passkey-uri în loc de parole. Un panou de administrare web gestionează utilizatorii, grupurile și clienții OIDC, cu sincronizare LDAP opțională și un jurnal de audit al conectărilor. Este necesar un proxy invers cu HTTPS, deoarece browserele creează passkey-uri doar pe site-uri securizate. Cod sursă deschis (BSD-2-Clause)."
 release_note = "1. Pachetul 2.19.4 creează cheia la prima pornire.</br>2. Aplicația rămâne Pocket ID 2.19.3 (imagine distroless).</br>3. Passkey-urile cer în continuare un reverse proxy HTTPS. Confidențialitate: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey-urile necesită HTTPS. Înainte de a crea unul, setați APP_URL la adresa HTTPS publică. Dacă lipsește data/encryption_key, pachetul îl creează la prima pornire (mod 600, proprietar 65532). Păstrați fișierul. Ascultă pe portul HTTP 1411 ca UID 65532. Necesită DockerEngine. Copyright (c) 2024, Elias Schneider. Licență: BSD-2-Clause."
 
 [th-th]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID เป็นผู้ให้บริการลงชื่อเข้าใช้ครั้งเดียวแบบ OpenID Connect และ OAuth 2.0 ผู้ใช้ลงชื่อเข้าใช้ด้วยพาสคีย์เท่านั้น ซอฟต์แวร์เป็นโอเพนซอร์สภายใต้สัญญาอนุญาต BSD-2-Clause ต้องใช้รีเวิร์สพร็อกซีพร้อม HTTPS เพราะเบราว์เซอร์สร้างพาสคีย์ได้เฉพาะบนไซต์ที่ปลอดภัย การสนับสนุน: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID เป็นผู้ให้บริการ OpenID Connect และ OAuth 2.0 ที่โฮสต์เอง ช่วยให้คุณลงชื่อเข้าใช้แอปที่โฮสต์เองอื่น ๆ ด้วยพาสคีย์แทนรหัสผ่าน แผงผู้ดูแลระบบบนเว็บใช้จัดการผู้ใช้ กลุ่ม และไคลเอนต์ OIDC พร้อมการซิงก์ LDAP แบบเลือกได้ และบันทึกการตรวจสอบการลงชื่อเข้าใช้ ต้องใช้รีเวิร์สพรอกซีที่มี HTTPS เพราะเบราว์เซอร์สร้างพาสคีย์ได้เฉพาะบนเว็บไซต์ที่ปลอดภัย ซอฟต์แวร์โอเพนซอร์ส (BSD-2-Clause)"
 release_note = "1. แพ็กเกจ 2.19.4 สร้างคีย์เข้ารหัสเมื่อเริ่มครั้งแรก</br>2. แอปยังเป็น Pocket ID 2.19.3 (อิมเมจ distroless)</br>3. พาสคีย์ยังต้องใช้รีเวิร์สพร็อกซี HTTPS นโยบายความเป็นส่วนตัว: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "พาสคีย์ต้องใช้ HTTPS ก่อนสร้างพาสคีย์ ให้ตั้ง APP_URL เป็นที่อยู่ HTTPS สาธารณะ ถ้าไม่มี data/encryption_key แพ็กเกจจะสร้างให้เมื่อเริ่มครั้งแรก (โหมด 600 เจ้าของ 65532) เก็บไฟล์นี้ไว้ รับฟังพอร์ต HTTP 1411 ในฐานะ UID 65532 ต้องมี DockerEngine Copyright (c) 2024, Elias Schneider สัญญาอนุญาต: BSD-2-Clause"
 
 [vi-vn]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID là nhà cung cấp đăng nhập một lần OpenID Connect và OAuth 2.0. Người dùng chỉ đăng nhập bằng passkey. Phần mềm mã nguồn mở theo giấy phép BSD-2-Clause. Cần reverse proxy có HTTPS, vì trình duyệt chỉ tạo passkey trên trang bảo mật. Hỗ trợ: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID là nhà cung cấp OpenID Connect và OAuth 2.0 tự lưu trữ. Nó cho phép bạn đăng nhập vào các ứng dụng tự lưu trữ khác bằng passkey thay vì mật khẩu. Bảng quản trị web quản lý người dùng, nhóm và máy khách OIDC, kèm đồng bộ LDAP tùy chọn và nhật ký kiểm toán các lần đăng nhập. Cần có reverse proxy dùng HTTPS, vì trình duyệt chỉ tạo passkey trên các trang web an toàn. Mã nguồn mở (BSD-2-Clause)."
 release_note = "1. Gói 2.19.4 tạo khóa mã hóa ở lần khởi động đầu.</br>2. Ứng dụng vẫn là Pocket ID 2.19.3 (image distroless).</br>3. Passkey vẫn cần reverse proxy HTTPS. Quyền riêng tư: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey cần HTTPS. Trước khi tạo passkey, đặt APP_URL thành địa chỉ HTTPS công khai. Nếu thiếu data/encryption_key, gói sẽ tạo nó ở lần khởi động đầu (quyền 600, chủ sở hữu 65532). Hãy giữ tệp đó. Lắng nghe cổng HTTP 1411 với UID 65532. Cần DockerEngine. Copyright (c) 2024, Elias Schneider. Giấy phép: BSD-2-Clause."
 
 [id-id]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID adalah penyedia masuk tunggal OpenID Connect dan OAuth 2.0. Pengguna hanya masuk dengan passkey. Perangkat lunak ini bersumber terbuka di bawah lisensi BSD-2-Clause. Reverse proxy dengan HTTPS wajib ada, karena peramban hanya membuat passkey di situs yang aman. Dukungan: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID adalah penyedia OpenID Connect dan OAuth 2.0 yang dihosting sendiri. Dengan Pocket ID, Anda masuk ke aplikasi self-hosted lainnya memakai passkey, bukan kata sandi. Panel admin web mengelola pengguna, grup, dan klien OIDC, dengan sinkronisasi LDAP opsional dan log audit login. Diperlukan reverse proxy dengan HTTPS, karena browser hanya membuat passkey di situs yang aman. Sumber terbuka (BSD-2-Clause)."
 release_note = "1. Paket 2.19.4 membuat kunci enkripsi pada mulai pertama.</br>2. Aplikasi tetap Pocket ID 2.19.3 (image distroless).</br>3. Passkey tetap memerlukan reverse proxy HTTPS. Privasi: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey memerlukan HTTPS. Sebelum membuat passkey, atur APP_URL ke alamat HTTPS publik. Jika data/encryption_key belum ada, paket membuatnya pada mulai pertama (mode 600, pemilik 65532). Simpan berkas itu. Mendengarkan pada porta HTTP 1411 sebagai UID 65532. Memerlukan DockerEngine. Copyright (c) 2024, Elias Schneider. Lisensi: BSD-2-Clause."
 
 [ar-sa]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID مزود تسجيل دخول موحد لـ OpenID Connect وOAuth 2.0. يسجّل المستخدمون الدخول بمفاتيح المرور فقط. البرنامج مفتوح المصدر برخصة BSD-2-Clause. يلزم وكيل عكسي مع HTTPS لأن المتصفحات تنشئ مفاتيح المرور على موقع آمن فقط. الدعم: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID هو مزوّد OpenID Connect وOAuth 2.0 مستضاف ذاتيًا. يتيح لك تسجيل الدخول إلى تطبيقاتك الأخرى المستضافة ذاتيًا باستخدام مفاتيح المرور بدلًا من كلمات المرور. تدير لوحة إدارة على الويب المستخدمين والمجموعات وعملاء OIDC، مع مزامنة LDAP اختيارية وسجل تدقيق لعمليات تسجيل الدخول. يلزم وجود وكيل عكسي يدعم HTTPS، لأن المتصفحات لا تنشئ مفاتيح المرور إلا على المواقع الآمنة. مفتوح المصدر (BSD-2-Clause)."
 release_note = "1. تنشئ الحزمة 2.19.4 مفتاح التشفير عند التشغيل الأول.</br>2. يبقى التطبيق Pocket ID 2.19.3 (صورة distroless).</br>3. ما زالت مفاتيح المرور تتطلب وكيلا عكسيا مع HTTPS. الخصوصية: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "تتطلب مفاتيح المرور HTTPS. قبل إنشاء أي مفتاح، اضبط APP_URL على عنوان HTTPS العام. إذا لم يوجد data/encryption_key تنشئه الحزمة عند التشغيل الأول (الوضع 600، المالك 65532). احتفظ بهذا الملف. يستمع على منفذ HTTP 1411 بهوية UID 65532. يتطلب DockerEngine. Copyright (c) 2024, Elias Schneider. الرخصة: BSD-2-Clause."
 
 [he-il]
 name = "Pocket ID"
 auth = "Venel"
-descript = "Pocket ID הוא ספק כניסה יחידה של OpenID Connect ו-OAuth 2.0. משתמשים נכנסים רק עם מפתחות גישה (passkey). התוכנה היא קוד פתוח ברישיון BSD-2-Clause. נדרש פרוקסי הפוך עם HTTPS, כי דפדפנים יוצרים passkey רק באתר מאובטח. תמיכה: https://github.com/pocket-id/pocket-id/issues"
+descript = "Pocket ID הוא ספק OpenID Connect ו-OAuth 2.0 באירוח עצמי. הוא מאפשר להיכנס לאפליקציות האחרות שלכם באירוח עצמי באמצעות מפתחות גישה (passkeys) במקום סיסמאות. לוח ניהול באינטרנט מנהל משתמשים, קבוצות ולקוחות OIDC, עם סנכרון LDAP אופציונלי ויומן ביקורת של כניסות. נדרש פרוקסי הפוך עם HTTPS, כי דפדפנים יוצרים מפתחות גישה רק באתרים מאובטחים. קוד פתוח (BSD-2-Clause)."
 release_note = "1. חבילה 2.19.4 יוצרת את מפתח ההצפנה בהפעלה הראשונה.</br>2. היישום נשאר Pocket ID 2.19.3 (תמונת distroless).</br>3. Passkey עדיין דורש פרוקסי הפוך עם HTTPS. פרטיות: https://github.com/v3nel/tos-pocket-id/blob/main/PRIVACY.md"
 important = "Passkey דורש HTTPS. לפני יצירת passkey הגדירו את APP_URL לכתובת ה-HTTPS הציבורית. אם data/encryption_key חסר, החבילה יוצרת אותו בהפעלה הראשונה (מצב 600, בעלים 65532). שמרו את הקובץ. מאזין בפורט HTTP 1411 כ-UID 65532. נדרש DockerEngine. Copyright (c) 2024, Elias Schneider. רישיון: BSD-2-Clause."
