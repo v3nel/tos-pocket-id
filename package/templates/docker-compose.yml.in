@@ -24,7 +24,7 @@ services:
       - -c
       - 'set -eu; if [ ! -s /app/data/encryption_key ]; then umask 077; dd if=/dev/urandom bs=32 count=1 of=/app/data/encryption_key status=none; fi; while true; do sleep 3600; done'
     volumes:
-      - ./data:/app/data
+      - /Volume1/DockerAppData/pocket-id/data:/app/data
     cap_drop:
       - ALL
     security_opt:
@@ -59,8 +59,8 @@ services:
     ports:
       - "1411:1411"
     volumes:
-      - ./data:/app/data
-      - ./cache:/app/cache
+      - /Volume1/DockerAppData/pocket-id/data:/app/data
+      - /Volume1/DockerAppData/pocket-id/cache:/app/cache
     environment:
       - APP_URL=http://localhost:1411
       - ENCRYPTION_KEY_FILE=/app/data/encryption_key
