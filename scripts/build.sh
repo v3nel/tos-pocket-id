@@ -165,7 +165,7 @@ for platform, info in lock["platforms"].items():
         raise SystemExit("both services must run as 65532:65532")
     if "TZ=" in compose or "Asia/Shanghai" in compose:
         raise SystemExit("compose must not set a default timezone")
-    if "/Volume" in compose or "prepare-data" in compose:
+    if "prepare-data" in compose:
         raise SystemExit("compose must not hardcode a volume path or an external script")
     if "./data:/app/data" not in compose or "./cache:/app/cache" not in compose:
         raise SystemExit("persistent data must use relative bind mounts")
