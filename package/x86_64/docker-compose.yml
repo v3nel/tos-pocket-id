@@ -17,6 +17,8 @@ services:
     container_name: pocket-id-key
     user: "65532:65532"
     restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
     command:
       - /bin/sh
       - -c
@@ -48,6 +50,8 @@ services:
     image: pocketid/pocket-id:v2.19.3-distroless@sha256:523271bff6390c33f149117915f63a375e49c6856695f3da71f9405954b7bb24
     container_name: pocket-id
     restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
     user: "65532:65532"
     depends_on:
       pocket-id-key:
