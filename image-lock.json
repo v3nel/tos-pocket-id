@@ -1,7 +1,7 @@
 {
   "repository": "pocketid/pocket-id",
   "tag": "v2.19.3-distroless",
-  "version": "2.19.3",
+  "version": "2.19.5",
   "revision": "c0abd9322d0a67e200434baacc662e9c7cde1389",
   "license": "BSD-2-Clause",
   "copyright": "Copyright (c) 2024, Elias Schneider",
@@ -11,7 +11,7 @@
   "resolved_on": "2026-12-07",
   "registry": "https://registry-1.docker.io/v2/pocketid/pocket-id/manifests/v2.19.3-distroless",
   "notes": "Each TOS package pins the architecture-specific OCI image manifest, not the multi-arch index. The tags latest, v2 and v2.19.3 point at a different image whose config has no USER and starts through /app/docker/entrypoint.sh. v2.19.3-distroless is the distroless image (config.User 65532) required for a non-root runtime.",
-  "package_version": "2.19.4",
+  "package_version": "2.19.5",
   "platforms": {
     "x86_64": {
       "oci_architecture": "amd64",
