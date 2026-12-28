@@ -167,7 +167,7 @@ for platform, info in lock["platforms"].items():
         raise SystemExit("compose must not set a default timezone")
     if "prepare-data" in compose:
         raise SystemExit("compose must not hardcode a volume path or an external script")
-    if "./data:/app/data" not in compose or "./cache:/app/cache" not in compose:
+    if "/Volume1/DockerAppData/pocket-id/data:/app/data" not in compose or "/Volume1/DockerAppData/pocket-id/cache:/app/cache" not in compose:
         raise SystemExit("persistent data must use relative bind mounts")
     if "condition: service_healthy" not in compose:
         raise SystemExit("pocket-id must wait until the key service is healthy")
