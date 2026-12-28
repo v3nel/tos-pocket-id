@@ -198,3 +198,59 @@ for platform, info in lock["platforms"].items():
     (out_dir / "pocket-id.lang").write_bytes(lang if lang.endswith(b"\n") else lang + b"\n")
     (out_dir / "pocket-id.svg").write_bytes(svg if svg.endswith(b"\n") else svg + b"\n")
     (out_dir / "docker-compose.yml").write_text(compose, encoding="utf-8", newline="\n")
+    for name in ("config.ini", "pocket-id.lang", "pocket-id.svg", "docker-compose.yml"):
+        data = (out_dir / name).read_bytes()
+        if b"\r" in data:
+            raise SystemExit(f"CRLF in {platform}/{name}")
+
+    archive = root / "dist" / f"pocket-id_{platform}.tar.gz"
+    with tarfile.open(archive, "w:gz", format=tarfile.GNU_FORMAT) as tar:
+        for name in ("config.ini", "pocket-id.lang", "pocket-id.svg", "docker-compose.yml"):
+            tar.add(out_dir / name, arcname=name)
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    (root / "dist" / f"pocket-id_{platform}.tar.gz.sha256").write_text(
+        f"{digest}  pocket-id_{platform}.tar.gz\n", encoding="utf-8"
+    )
+    with tarfile.open(archive, "r:gz") as tar:
+        names = tar.getnames()
+    if names != ["config.ini", "pocket-id.lang", "pocket-id.svg", "docker-compose.yml"]:
+        raise SystemExit(f"unexpected archive members: {names}")
+    print(f"built {archive.name} sha256={digest}")
+
+print("static checks passed")
+PY
+
+(
+  cd "${ROOT}/dist"
+  sha256sum pocket-id_x86_64.tar.gz pocket-id_aarch64.tar.gz > "${ROOT}/SHA256SUMS"
+)
+echo "wrote ${ROOT}/SHA256SUMS"
+
+fail=0
+for platform in x86_64 aarch64; do
+  pkg="${ROOT}/dist/pocket-id_${platform}.tar.gz"
+  echo "---- TOSAppSelfTestingTool -c ${pkg}"
+  if ! "${TOOL_PATH}" -c "${pkg}" -o "${ROOT}/reports"; then
+    fail=1
+  fi
+  echo "---- TOSAppSelfTestingTool -c package/${platform}"
+  if ! "${TOOL_PATH}" -c "${ROOT}/package/${platform}"; then
+    fail=1
+  fi
+done
+
+mkdir -p "${ROOT}/dist/self-test" /opt/cursor/artifacts
+if compgen -G "${ROOT}/reports/*" > /dev/null; then
+  cp -f "${ROOT}/reports/"*.md "${ROOT}/dist/self-test/"
+fi
+cp -f "${ROOT}/dist/"*.tar.gz "${ROOT}/dist/"*.sha256 "${ROOT}/SHA256SUMS" /opt/cursor/artifacts/
+if compgen -G "${ROOT}/dist/self-test/*" > /dev/null; then
+  mkdir -p /opt/cursor/artifacts/self-test
+  cp -f "${ROOT}/dist/self-test/"*.md /opt/cursor/artifacts/self-test/
+fi
+
+if [[ "${fail}" -ne 0 ]]; then
+  echo "official self-test reported a blocking issue" >&2
+  exit 1
+fi
+echo "official self-test passed for both architectures"
